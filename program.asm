@@ -1,0 +1,14 @@
+    add  x8,  x8,  x16      # x8  = 24
+    sw   x31, 4(x12)        # Mem[x12+4] = 31
+    lw   x13, 4(x12)        # x13 = 31
+    sub  x9,  x9,  x4       # x9  = 5
+    or   x14, x15, x13      # x14 = 31
+    and  x19, x16, x18      # x19 = 16
+    lw   x14, 4(x12)        # x14 = 31
+    sw   x28, 8(x12)        # Mem[x10+8] = 28
+    lw   x2,  8(x12)        # x2  = 28
+    and  x4,  x2,  x13      # x4  = 28, RAW stall after lw
+    or   x4,  x4,  x8       # x4  = 28, bypass from ALU
+    add  x9,  x4,  x2       # x9  = 56, bypass from ALU
+    slt  x29, x4,  x9       # x29 = 1
+    lw   x2,  8(x12)        # x2  = 28
