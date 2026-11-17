@@ -136,6 +136,16 @@ wire write_pc;
 // 
   RegFile #(.N(N)) cpu_regs (
         // Code goes here 
+        /*###############-Na enimerwsw tis eisodous!!!!!!!-########################*/
+      .rdA(rdA),
+      .rdB(rdB), 
+      .wen(RegWrite), 
+      .wd(wRegData), 
+      .wa(rd), 
+      .clock(clock), 
+      .reset(reset), 
+      .raA(rs1), 
+      .raB(rs2)
     );
 
 
@@ -143,6 +153,8 @@ wire write_pc;
 //
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
        // Code goes here 
+       .instr(instr),
+       .immediate(immediate)
     );
 
 
@@ -253,7 +265,7 @@ Control_Bypass_EX control_bypass (
       begin
        // Code goes here 
       end
-  
+  end 
       
 /***************************************************************
 * Memory (MEM) Stage
@@ -279,8 +291,15 @@ wire [31:0] MEMWB_wRegData;
 // to select one of 1024 32-bit words.
 // 
   Memory cpu_DMem (
-        // Code goes here 
-    );
+    // Code goes here 
+    /*###############-Na tsekarw ta connections-##################*/
+    .clock(clock),
+    .ren(MemRead),
+    .wen(MemWrite),
+    .dout(DMemOut),
+    .din(DMemIn),
+    .addr(ALUOut) 
+  );
 
 
 // MEMWB pipeline register
