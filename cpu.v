@@ -43,7 +43,6 @@ reg [31:0]  IFID_instr;
     end
   end
 
-
   // Instruction Memory
   //
   // Assumption:
@@ -51,7 +50,12 @@ reg [31:0]  IFID_instr;
   // to select one of 1024 32-bit words.
   // 
     Memory cpu_IMem (
-       
+      .clock(clock),
+      .ren(1'b1),
+      .wen(1'b0),
+      .addr(PC),
+      .din(32'bx),
+      .dout(instr) 
     );
 
   
