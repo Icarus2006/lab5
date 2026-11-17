@@ -34,7 +34,13 @@ reg [31:0]  IFID_instr;
 //
  always @(posedge clock or negedge reset)
   begin 
-
+    //na prosthesw to pc kai to reset. To pc einai mono me +4
+    if(reset == 1'b0)begin
+      PC <= 32'h00000000;
+    end   
+    else begin 
+      PC <= PC + 4;
+    end
   end
 
 
