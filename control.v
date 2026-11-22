@@ -20,19 +20,108 @@ module Control (
 always @(*) begin
     
     case (opcode)
-
 //  Code goes here...
+        `R_format: begin
+        
+            ALUSrc = 1'b0;
+            MemRead = 1'b0;
+            MemWrite = 1'b0;
+            BranchEQ = 1'b0;
+            BranchNEQ = 1'b0;
+            MemToReg = 1'b0;
+            Jump = 1'b0;
+            if({funct7,funct3} == 10'b0000000_111)begin
+                ALUControl = `ALU_AND;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0000000_110)begin
+                ALUControl = `ALU_OR;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0000000_000)begin
+                ALUControl = `ALU_ADD;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0100000_000)begin
+                ALUControl = `ALU_SUB;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0000000_010)begin
+                ALUControl = `ALU_SLT;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0000000_100)begin
+                ALUControl = `ALU_XOR;
+                RegWrite = 1'b1;
+            end
+            else begin
+                ALUControl = `ALU_NOP;
+                RegWrite = 1'b0;
+            end
+        end
+        `I_format_ALU: begin
+            RegWrite = 1'b1;
+            ALUSrc = 1'b1;
+            MemRead = 1'b0;
+            MemWrite = 1'b0;
+            BranchEQ = 1'b0;
+            BranchNEQ = 1'b0;
+            MemToReg = 1'b0;
+            Jump = 1'b0;
 
+            if(funct3 == 3'b000)begin
+                ALUControl = `ALU_ADD;
+            end
+            else begin
+                ALUControl = `ALU_NOP;
+                RegWrite = 1'b0;
+            end
+        end
+        `I_format_Loads: begin
+            RegWrite = 1'b1;
+            ALUSrc = 1'b1;
+            MemRead = 1'b1;
+            MemWrite = 1'b0;
+            MemToReg = 1'b1;
+            BranchEQ = 1'b0;
+            BranchNEQ = 1'b0;
+            Jump = 1'b0;
+            if(funct3 == 3'b010)begin
+                ALUControl = `ALU_ADD;
+            end
+            else begin
+                ALUControl = `ALU_NOP;
+                RegWrite = 1'b0;
+                MemRead = 1'b0; //den einai aparaitito 
+            end
+        end
+        `S_format: begin
+            RegWrite = 1'b0;
+            ALUSrc = 1'b1;
+            MemRead = 1'b0;
+            MemWrite = 1'b1;
+            MemToReg = 1'b0;
+            BranchEQ = 1'b0;
+            BranchNEQ = 1'b0;
+            Jump =1'b0;
+            if(funct3 == 3'b010)begin
+                ALUControl = `ALU_ADD;
+            end
+            else begin
+                ALUControl = `ALU_NOP;
+                MemWrite = 1'b0; // oute auto einai
+            end
+        end
         default: begin      
-           RegWrite = 1'b0; 
-           MemRead = 1'b0;
-           MemWrite = 1'b0;
-           MemToReg = 1'b0;
-           BranchEQ = 1'b0;
-           BranchNEQ = 1'b0;
-           Jump =1'b0;
-           ALUSrc = 1'b0;
-           ALUControl = `ALU_NOP;
+            RegWrite = 1'b0; 
+            MemRead = 1'b0;
+            MemWrite = 1'b0;
+            MemToReg = 1'b0;
+            BranchEQ = 1'b0;
+            BranchNEQ = 1'b0;
+            Jump =1'b0;
+            ALUSrc = 1'b0;
+            ALUControl = `ALU_NOP;
         end
  
     endcase
@@ -51,7 +140,7 @@ endmodule
                            input       memwb_regwrite);
        
 // Code goes here     
-                       
+endmodule                   
 
 /**************** Check for Stalls in ID pipe stage  *********/
  module Control_Stall_ID(output reg enable_bubble,  
