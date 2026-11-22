@@ -14,7 +14,7 @@ module ALU #(parameter N = 32) (
 
   // Code goes here
   always @(*)begin
-    case (op)
+    case (ALUControl)
         `ALU_AND: out = inA & inB; /*bitwise and*/
         `ALU_OR : out = inA | inB; /*bitwise or*/
         `ALU_ADD: out = inA + inB; /*add*/

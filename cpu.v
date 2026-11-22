@@ -6,7 +6,7 @@
 * 
 * The CPU contains the datapath and instantiates the control unit. */
 
-
+`default_nettype none //to show the unitialized connections
 `include "constants.h"    // Header file with opcodes
 `timescale 1ns/1ps
 
@@ -38,7 +38,7 @@ reg [31:0]  IFID_instr;
     if(reset == 1'b0)begin
       PC <= 32'h00000000;
     end   
-    else begin 
+    else if(write_pc == 1'b1) begin 
       PC <= PC + 4;
     end
   end
@@ -139,9 +139,9 @@ wire write_pc;
         /*###############-Na enimerwsw tis eisodous!!!!!!!-########################*/
       .rdA(rdA),
       .rdB(rdB), 
-      .wen(RegWrite), 
-      .wd(wRegData), 
-      .wa(rd), 
+      .wen(MEMWB_RegWrite), 
+      .wd(MEMWB_DMemOut), 
+      .wa(MEMWB_rd), 
       .clock(clock), 
       .reset(reset), 
       .raA(rs1), 
@@ -225,15 +225,25 @@ wire        Zero;
 
 
 // MUXES at ALU inputs
-//      
+//
+// Code goes here       
+assign ALUInA = (bypassA == 0) ? IDEX_rdA:
+  (bypassA == 1) ? EXMEM_ALUOut:
+  (bypassA == 2) ? MEMWB_wRegData;
 
-// Code goes here 
-
+assign ALUInB = (bypassB == 0) ? IDEX_rdB:
+  (bypassB == 1) ? EXMEM_ALUOut:
+  (bypassB == 2) ? MEMWB_wRegData;
 
 // ALU
 //
 ALU #(.N(N)) cpu_alu (
    // Code goes here 
+   .out(ALUOut),
+   .zero(Zero),
+   .inA(ALUInA),
+   .inB(ALUInB),
+   .ALUControl(IDEX_ALUControl)
   );
 
   
@@ -297,7 +307,7 @@ wire [31:0] MEMWB_wRegData;
     .ren(MemRead),
     .wen(MemWrite),
     .dout(DMemOut),
-    .din(DMemIn),
+    .din(),
     .addr(ALUOut) 
   );
 
