@@ -195,6 +195,20 @@ Control_Stall_ID control_stall_id  (
     else 
       begin
          // Code goes here 
+          IDEX_rdA <= rdA;    
+         IDEX_rdB <= rdB;
+         IDEX_immediate <= immediate;
+         IDEX_rs1 <= rs1;
+         IDEX_rs2 <= rs2;
+         IDEX_rd <= MEMWB_rd;
+         IDEX_ALUControl <= ;
+         IDEX_ALUSrc <= ;
+         IDEX_BranchEQ <= ;
+         IDEX_BranchNEQ <= ;
+         IDEX_MemRead <= ;
+         IDEX_MemWrite <= ;
+         IDEX_MemToReg <= ;                  
+         IDEX_RegWrite <= ;
      end
   end
 
@@ -229,11 +243,15 @@ wire        Zero;
 // Code goes here       
 assign ALUInA = (bypassA == 0) ? IDEX_rdA:
   (bypassA == 1) ? EXMEM_ALUOut:
-  (bypassA == 2) ? MEMWB_wRegData;
+  MEMWB_wRegData;
 
-assign ALUInB = (bypassB == 0) ? IDEX_rdB:
+assign bypassOutB = (bypassB == 0) ? IDEX_rdB:
   (bypassB == 1) ? EXMEM_ALUOut:
-  (bypassB == 2) ? MEMWB_wRegData;
+  MEMWB_wRegData;
+
+assign ALUInB = (IDEX_ALUSrc == 1'b1) ? IDEX_immediate:
+  bypassOutB;
+
 
 // ALU
 //
