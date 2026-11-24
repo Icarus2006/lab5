@@ -162,6 +162,18 @@ wire write_pc;
 //
 Control control_unit(
      // Code goes here 
+     .RegWrite(RegWrite),  
+     .MemRead(MemRead),
+     .MemWrite(MemWrite),
+     .MemToReg(MemToReg),
+     .BranchEQ(BranchEQ),
+     .BranchNEQ(BranchNEQ),
+     .Jump(),
+     .ALUSrc(ALUSrc),
+     .ALUControl(ALUControl),  
+     .opcode(opcode), 
+     .funct3(funct3),    
+     .funct7(funct7)
 );  
 
 // Hazard detection unit used to generate LW stalls
