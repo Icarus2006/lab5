@@ -140,6 +140,9 @@ endmodule
                            input       memwb_regwrite);
        
 // Code goes here     
+    always @(posedge clock) begin
+    
+    end
 endmodule                   
 
 /**************** Check for Stalls in ID pipe stage  *********/
@@ -152,5 +155,7 @@ endmodule
                          input idex_memread);                    
       
 // Code goes here
+    always @(posedge) begin
 
+    end
 endmodule                    
