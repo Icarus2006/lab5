@@ -334,11 +334,11 @@ wire [31:0] MEMWB_wRegData;
     // Code goes here 
     /*###############-Na tsekarw ta connections-##################*/
     .clock(clock),
-    .ren(MemRead),
-    .wen(MemWrite),
-    .dout(DMemOut),
-    .din(),
-    .addr(ALUOut) 
+    .ren(EXMEM_MemRead),
+    .wen(EXMEM_MemWrite),
+    .dout(MEMWB_DMemOut),
+    .din(EXMEM_MemWriteData),
+    .addr(MEMWB_ALUOut) //not sure about that 
   );
 
 
