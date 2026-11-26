@@ -54,6 +54,18 @@ always @(*) begin
                 ALUControl = `ALU_XOR;
                 RegWrite = 1'b1;
             end
+            else if({funct7,funct3} == 10'b0000000_001) begin//sll
+                ALUControl = `ALU_ShLeftLog;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0000000_101)begin//srl
+                ALUControl = `ALU_ShRightLog;
+                RegWrite = 1'b1;
+            end
+            else if({funct7,funct3} == 10'b0100000_101)begin //sra
+                ALUControl = `ALU_ShRightAr;
+                RegWrite = 1'b1;
+            end
             else begin
                 ALUControl = `ALU_NOP;
                 RegWrite = 1'b0;
@@ -69,8 +81,17 @@ always @(*) begin
             MemToReg = 1'b0;
             Jump = 1'b0;
 
-            if(funct3 == 3'b000)begin
+            if(funct3 == 3'b000)begin//addi
                 ALUControl = `ALU_ADD;
+            end
+            else if({funct7,funct3} == 10'b0000000_001)begin//slli
+                ALUControl = `ALU_ShLeftLog;
+            end
+            else if({funct7,funct3} == 10'b0000000_101)begin//sr;i
+                ALUControl = `ALU_ShRightLog;
+            end
+            else if({funct7,funct3} == 10'b0100000_101)begin //srai
+                ALUControl = `ALU_ShRightAr;
             end
             else begin
                 ALUControl = `ALU_NOP;

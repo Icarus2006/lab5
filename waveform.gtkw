@@ -1,0 +1,116 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Nov 26 17:00:28 2026
+[*]
+[dumpfile] "/home/bonis/Organosi/Lab5/Lab5_Input_Files/tb_dumpfile.vcd"
+[dumpfile_mtime] "Thu Nov 26 16:59:49 2026"
+[dumpfile_size] 36772
+[savefile] "/home/bonis/Organosi/Lab5/Lab5_Input_Files/waveform.gtkw"
+[timestart] 0
+[size] 1920 1001
+[pos] -27 -24
+*-16.000000 10000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] cpu_tb.
+[treeopen] cpu_tb.cpu0.
+[sst_width] 278
+[signals_width] 278
+[sst_expanded] 1
+[sst_vpaned_height] 281
+@200
+---- IF ----
+@28
+cpu_tb.cpu0.clock
+cpu_tb.cpu0.reset
+@22
+cpu_tb.cpu0.PC[31:0]
+cpu_tb.cpu0.instr[31:0]
+@28
+cpu_tb.cpu0.write_pc
+@200
+---- ID ----
+@28
+cpu_tb.cpu0.clock
+@22
+cpu_tb.cpu0.IFID_instr[31:0]
+@24
+cpu_tb.cpu0.rs1[4:0]
+cpu_tb.cpu0.rs2[4:0]
+cpu_tb.cpu0.rd[4:0]
+@424
+cpu_tb.cpu0.immediate[31:0]
+@28
+cpu_tb.cpu0.write_ifid
+cpu_tb.cpu0.enable_bubble
+@200
+---- EX ----
+@28
+cpu_tb.cpu0.clock
+@24
+cpu_tb.cpu0.IDEX_rs1[4:0]
+cpu_tb.cpu0.IDEX_rs2[4:0]
+cpu_tb.cpu0.IDEX_rd[4:0]
+@22
+cpu_tb.cpu0.IDEX_ALUControl[3:0]
+@28
+cpu_tb.cpu0.IDEX_ALUSrc
+@24
+cpu_tb.cpu0.bypassA[1:0]
+cpu_tb.cpu0.bypassB[1:0]
+@424
+cpu_tb.cpu0.ALUInA[31:0]
+cpu_tb.cpu0.bypassOutB[31:0]
+cpu_tb.cpu0.ALUInB[31:0]
+cpu_tb.cpu0.ALUOut[31:0]
+@200
+---- MEM ----
+@28
+cpu_tb.cpu0.clock
+@24
+cpu_tb.cpu0.EXMEM_rd[4:0]
+@28
+cpu_tb.cpu0.EXMEM_RegWrite
+cpu_tb.cpu0.EXMEM_MemRead
+cpu_tb.cpu0.EXMEM_MemWrite
+@424
+cpu_tb.cpu0.EXMEM_ALUOut[31:0]
+cpu_tb.cpu0.EXMEM_MemWriteData[31:0]
+cpu_tb.cpu0.DMemOut[31:0]
+@200
+---- WB ----
+@28
+cpu_tb.cpu0.clock
+@24
+cpu_tb.cpu0.MEMWB_rd[4:0]
+@28
+cpu_tb.cpu0.MEMWB_RegWrite
+cpu_tb.cpu0.MEMWB_MemToReg
+@424
+cpu_tb.cpu0.MEMWB_wRegData[31:0]
+@200
+---- Καταχωρητές ----
+@28
+cpu_tb.cpu0.clock
+@424
++{x2} cpu_tb.cpu0.cpu_regs.\data[2][31:0]
++{x4} cpu_tb.cpu0.cpu_regs.\data[4][31:0]
++{x5} cpu_tb.cpu0.cpu_regs.\data[5][31:0]
++{x6} cpu_tb.cpu0.cpu_regs.\data[6][31:0]
++{x7} cpu_tb.cpu0.cpu_regs.\data[7][31:0]
++{x8} cpu_tb.cpu0.cpu_regs.\data[8][31:0]
++{x9} cpu_tb.cpu0.cpu_regs.\data[9][31:0]
++{x10} cpu_tb.cpu0.cpu_regs.\data[10][31:0]
++{x13} cpu_tb.cpu0.cpu_regs.\data[13][31:0]
++{x14} cpu_tb.cpu0.cpu_regs.\data[14][31:0]
++{x19} cpu_tb.cpu0.cpu_regs.\data[19][31:0]
++{x29} cpu_tb.cpu0.cpu_regs.\data[29][31:0]
+@200
+---- Data Memory ----
+@29
+cpu_tb.cpu0.clock
+@424
++{DMem[2]} cpu_tb.cpu0.cpu_DMem.\data[2][31:0]
++{DMem[3]} cpu_tb.cpu0.cpu_DMem.\data[3][31:0]
++{DMem[4]} cpu_tb.cpu0.cpu_DMem.\data[4][31:0]
++{DMem[5]} cpu_tb.cpu0.cpu_DMem.\data[5][31:0]
+[pattern_trace] 1
+[pattern_trace] 0

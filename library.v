@@ -21,6 +21,9 @@ module ALU #(parameter N = 32) (
         `ALU_SUB: out = inA - inB; /*sub*/
         `ALU_SLT: out = ($signed(inA) < $signed(inB)) ? 1:0; /*set on less than*/
         `ALU_XOR: out= inA ^ inB;/*bitwise xor*/
+        `ALU_ShLeftLog: out = inA << inB[4:0]; //sll, slli
+        `ALU_ShRightLog: out = inA >> inB[4:0]; //srl, srli
+        `ALU_ShRightAr: out = $signed(inA) >>> inB[4:0]; //sra, srai
         default: out = 32'd2026; /*base, dont care*/
     endcase
 end
