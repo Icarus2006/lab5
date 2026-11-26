@@ -140,7 +140,7 @@ wire write_pc;
       .rdA(rdA),
       .rdB(rdB), 
       .wen(MEMWB_RegWrite), 
-      .wd(MEMWB_DMemOut), 
+      .wd(IFID_instr), 
       .wa(MEMWB_rd), 
       .clock(clock), 
       .reset(reset), 
@@ -153,7 +153,7 @@ wire write_pc;
 //
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
        // Code goes here 
-       .instr(instr),
+       .instr(IDEX_immediate),
        .immediate(immediate)
     );
 
@@ -281,6 +281,14 @@ ALU #(.N(N)) cpu_alu (
 //
 Control_Bypass_EX control_bypass (
     // Code goes here 
+    .bypassA(),
+    .bypassB(),
+    .idex_rs1(),
+    .idex_rs2(),
+    .exmem_rd(),
+    .memwb_rd(),
+    .exmem_regwrite(),
+    .memwb_regwrite()
 );
 
 
@@ -303,7 +311,16 @@ Control_Bypass_EX control_bypass (
       end 
     else 
       begin
-       // Code goes here 
+       EXMEM_ALUOut <= ALUOut;    
+       EXMEM_rd <= ;
+       EXMEM_MemWriteData <= ;
+       EXMEM_Zero <= ;
+       EXMEM_BranchEQ <= ;
+       EXMEM_BranchNEQ <= ;
+       EXMEM_MemRead <= ;
+       EXMEM_MemWrite <= ;
+       EXMEM_MemToReg <= ;                  
+       EXMEM_RegWrite <= ;
       end
   end 
       
@@ -336,9 +353,9 @@ wire [31:0] MEMWB_wRegData;
     .clock(clock),
     .ren(EXMEM_MemRead),
     .wen(EXMEM_MemWrite),
-    .dout(MEMWB_DMemOut),
+    .dout(DMemOut),
     .din(EXMEM_MemWriteData),
-    .addr(MEMWB_ALUOut) //not sure about that 
+    .addr(EXMEM_ALUOut) //not sure about that 
   );
 
 
@@ -357,6 +374,11 @@ wire [31:0] MEMWB_wRegData;
     else 
       begin
       // Code goes here 
+      MEMWB_DMemOut <= ;    
+      MEMWB_ALUOut <= ;
+      MEMWB_rd <= ;
+      MEMWB_MemToReg <= ;                  
+      MEMWB_RegWrite <= ;
       end
   end
 
@@ -369,6 +391,7 @@ wire [31:0] MEMWB_wRegData;
  //
  
  // Code goes here 
+assign 
 
 
 endmodule

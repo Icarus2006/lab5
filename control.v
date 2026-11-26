@@ -140,9 +140,27 @@ endmodule
                            input       memwb_regwrite);
        
 // Code goes here     
-    always @(posedge clock) begin
-    
+    always @(*) begin
+    if((idex_rs1 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
+        bypassA = 2'b01;
     end
+    else if((idex_rs1 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
+        bypassA = 2'b10;
+    end
+    else begin 
+        bypassA = 2'b00;
+    end
+
+    if((idex_rs2 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
+        bypassB = 2'b01;
+    end
+    else if((idex_rs2 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
+        bypassB = 2'b10;
+    end
+    else begin
+        bypassB = 2'b00;
+    end   
+end
 endmodule                   
 
 /**************** Check for Stalls in ID pipe stage  *********/
@@ -155,7 +173,7 @@ endmodule
                          input idex_memread);                    
       
 // Code goes here
-    always @(posedge) begin
+    always @(*) begin
 
     end
 endmodule                    
