@@ -168,7 +168,7 @@ Control control_unit(
      .MemToReg(MemToReg),
      .BranchEQ(BranchEQ),
      .BranchNEQ(BranchNEQ),
-     .Jump(),
+     .Jump(1'b0),
      .ALUSrc(ALUSrc),
      .ALUControl(ALUControl),  
      .opcode(opcode), 
@@ -179,7 +179,14 @@ Control control_unit(
 // Hazard detection unit used to generate LW stalls
 //
 Control_Stall_ID control_stall_id  (
-       // Code goes here 
+      // Code goes here 
+      .enable_bubble(enable_bubble),  
+      .write_ifid(write_ifid),
+      .write_pc(write_pc),
+      .ifid_rs1(rs1),
+      .ifid_rs2(rs2),
+      .idex_rd(IDEX_rd),
+      .idex_memread(IDEX_MemRead)
   );
                   
 
@@ -281,14 +288,14 @@ ALU #(.N(N)) cpu_alu (
 //
 Control_Bypass_EX control_bypass (
     // Code goes here 
-    .bypassA(),
-    .bypassB(),
-    .idex_rs1(),
-    .idex_rs2(),
-    .exmem_rd(),
-    .memwb_rd(),
-    .exmem_regwrite(),
-    .memwb_regwrite()
+    .bypassA(bypassA),
+    .bypassB(bypassB),
+    .idex_rs1(IDEX_rs1),
+    .idex_rs2(IDEX_rs2),
+    .exmem_rd(EXMEM_rd),
+    .memwb_rd(MEMWB_rd),
+    .exmem_regwrite(EXMEM_RegWrite),
+    .memwb_regwrite(MEMWB_RegWrite)
 );
 
 

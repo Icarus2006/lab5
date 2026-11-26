@@ -141,26 +141,26 @@ endmodule
        
 // Code goes here     
     always @(*) begin
-    if((idex_rs1 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
-        bypassA = 2'b01;
-    end
-    else if((idex_rs1 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
-        bypassA = 2'b10;
-    end
-    else begin 
-        bypassA = 2'b00;
-    end
+        if((idex_rs1 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
+            bypassA = 2'b01;
+        end
+        else if((idex_rs1 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
+            bypassA = 2'b10;
+        end
+        else begin 
+            bypassA = 2'b00;
+        end
 
-    if((idex_rs2 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
-        bypassB = 2'b01;
+        if((idex_rs2 == exmem_rd) && (exmem_regwrite == 1) && (exmem_rd != 0))begin
+            bypassB = 2'b01;
+        end
+        else if((idex_rs2 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
+            bypassB = 2'b10;
+        end
+        else begin
+            bypassB = 2'b00;
+        end   
     end
-    else if((idex_rs2 == memwb_rd) && (memwb_regwrite == 1) && (memwb_rd != 0))begin
-        bypassB = 2'b10;
-    end
-    else begin
-        bypassB = 2'b00;
-    end   
-end
 endmodule                   
 
 /**************** Check for Stalls in ID pipe stage  *********/
@@ -174,6 +174,16 @@ endmodule
       
 // Code goes here
     always @(*) begin
-
+        if((idex_rd != 0) && (idex_memread == 1)
+         && ((ifid_rs1 == idex_rd) || (ifid_rs2 == idex_rd)))begin
+            write_pc = 0; //freezing the pc
+            write_ifid = 0; //and the ifid pipe
+            enable_bubble = 1;
+        end 
+        else begin
+            write_pc = 1; //base (not a dependency)
+            write_ifid = 1;
+            enable_bubble = 0;
+        end
     end
 endmodule                    
