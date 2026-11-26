@@ -3,22 +3,22 @@ Final register checks:
 ----------------------
 x0  = 0 : PASS
 x1  = 1 : PASS
-x2  = x : @AA@
+x2  = 28 : PASS
 x3  = 3 : PASS
-x4  = 8790275 : FAIL
+x4  = 28 : PASS
 x5  = 5 : PASS
 x6  = 6 : PASS
 x7  = 7 : PASS
-x8  = 1078232243 : FAIL
-x9  = x : @AA@
-x13 = 19429811 : FAIL
-x14 = 13726259 : FAIL
-x19 = 8790275 : FAIL
-x29 = x : @AA@
+x8  = 24 : PASS
+x9  = 56 : PASS
+x13 = 31 : PASS
+x14 = 31 : PASS
+x19 = 16 : PASS
+x29 = 1 : PASS
 
 Final data memory checks:
 -------------------------
-DMem[4] = x : @AA@
-DMem[5] = x : @AA@
+DMem[4] = 31 : PASS
+DMem[5] = 28 : PASS
 
 Test completed.

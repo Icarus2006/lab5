@@ -5,10 +5,7 @@ SRCS = control.v library.v cpu.v testbench.v
 
 run:
 	$(CC) $(FLAGS) -o $(EXE) $(SRCS)
-	vvp $(EXE)
-	@printf "\033[1;35m"
-	@cat banner.txt
-	@printf "\033[0m]"
+	vvp $(EXE)	
 	@printf "\033[1;32m 1. gtkwave\033[0m\n"
 	@printf "\033[1;36m 2. surfer #-please choose surfer-#\033[0m\n"
 	@read choice; \
