@@ -87,7 +87,7 @@ always @(*) begin
             else if({funct7,funct3} == 10'b0000000_001)begin//slli
                 ALUControl = `ALU_ShLeftLog;
             end
-            else if({funct7,funct3} == 10'b0000000_101)begin//sr;i
+            else if({funct7,funct3} == 10'b0000000_101)begin//srli
                 ALUControl = `ALU_ShRightLog;
             end
             else if({funct7,funct3} == 10'b0100000_101)begin //srai
@@ -113,7 +113,7 @@ always @(*) begin
             else begin
                 ALUControl = `ALU_NOP;
                 RegWrite = 1'b0;
-                MemRead = 1'b0; //den einai aparaitito 
+                MemRead = 1'b0;  
             end
         end
         `S_format: begin
@@ -130,7 +130,7 @@ always @(*) begin
             end
             else begin
                 ALUControl = `ALU_NOP;
-                MemWrite = 1'b0; // oute auto einai
+                MemWrite = 1'b0; 
             end
         end
         default: begin      

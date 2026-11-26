@@ -6,7 +6,7 @@
 * 
 * The CPU contains the datapath and instantiates the control unit. */
 
-`default_nettype none //to show the unitialized connections
+`default_nettype none //to show the uninitialized connections
 `include "constants.h"    // Header file with opcodes
 `timescale 1ns/1ps
 
@@ -34,7 +34,6 @@ reg [31:0]  IFID_instr;
 //
  always @(posedge clock or negedge reset)
   begin 
-    //na prosthesw to pc kai to reset. To pc einai mono me +4
     if(reset == 1'b0)begin
       PC <= 32'h00000000;
     end   
@@ -136,7 +135,6 @@ wire write_pc;
 // 
   RegFile #(.N(N)) cpu_regs (
         // Code goes here 
-        /*###############-Na enimerwsw tis eisodous!!!!!!!-########################*/
       .rdA(rdA),
       .rdB(rdB), 
       .wen(MEMWB_RegWrite), 
@@ -149,7 +147,7 @@ wire write_pc;
     );
 
 
-// Image Generator 
+// Immediate Generator 
 //
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
        // Code goes here 
@@ -356,13 +354,12 @@ wire [31:0] MEMWB_wRegData;
 // 
   Memory cpu_DMem (
     // Code goes here 
-    /*###############-Na tsekarw ta connections-##################*/
     .clock(clock),
     .ren(EXMEM_MemRead),
     .wen(EXMEM_MemWrite),
     .dout(DMemOut),
     .din(EXMEM_MemWriteData),
-    .addr(EXMEM_ALUOut) //not sure about that 
+    .addr(EXMEM_ALUOut) 
   );
 
 

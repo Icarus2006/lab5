@@ -14,7 +14,7 @@ run:
 	@read choice; \
 	echo "You chose $$choice" ;\
 	case "$$choice" in \
-		2|surfer) echo "GOOD JOB!!!" ;\
+		2|surfer) \
 		if [ -f tb_dumpfile.surf.ron ]; then\
 		surfer -s tb_dumpfile.surf.ron tb_dumpfile.vcd; \
 		else\
