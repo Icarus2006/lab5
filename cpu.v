@@ -140,7 +140,7 @@ wire write_pc;
       .rdA(rdA),
       .rdB(rdB), 
       .wen(MEMWB_RegWrite), 
-      .wd(IFID_instr), 
+      .wd(MEMWB_wRegData), 
       .wa(MEMWB_rd), 
       .clock(clock), 
       .reset(reset), 
@@ -153,7 +153,7 @@ wire write_pc;
 //
     ImmediateGenerator #(.N(N)) cpu_immed_gen (
        // Code goes here 
-       .instr(IDEX_immediate),
+       .instr(IFID_instr),
        .immediate(immediate)
     );
 
