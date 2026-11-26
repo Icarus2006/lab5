@@ -168,7 +168,7 @@ Control control_unit(
      .MemToReg(MemToReg),
      .BranchEQ(BranchEQ),
      .BranchNEQ(BranchNEQ),
-     .Jump(1'b0),
+     .Jump(),
      .ALUSrc(ALUSrc),
      .ALUControl(ALUControl),  
      .opcode(opcode), 
@@ -398,7 +398,7 @@ wire [31:0] MEMWB_wRegData;
  //
  
  // Code goes here 
-assign 
+assign MEMWB_wRegData = (MEMWB_MemToReg == 1) ?  MEMWB_DMemOut: MEMWB_ALUOut;
 
 
 endmodule

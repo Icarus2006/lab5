@@ -1,0 +1,24 @@
+
+Final register checks:
+----------------------
+x0  = 0 : PASS
+x1  = 1 : PASS
+x2  = x : @AA@
+x3  = 3 : PASS
+x4  = 8790275 : FAIL
+x5  = 5 : PASS
+x6  = 6 : PASS
+x7  = 7 : PASS
+x8  = 1078232243 : FAIL
+x9  = x : @AA@
+x13 = 19429811 : FAIL
+x14 = 13726259 : FAIL
+x19 = 8790275 : FAIL
+x29 = x : @AA@
+
+Final data memory checks:
+-------------------------
+DMem[4] = x : @AA@
+DMem[5] = x : @AA@
+
+Test completed.
