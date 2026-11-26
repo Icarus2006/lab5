@@ -219,15 +219,15 @@ Control_Stall_ID control_stall_id  (
          IDEX_immediate <= immediate;
          IDEX_rs1 <= rs1;
          IDEX_rs2 <= rs2;
-         IDEX_rd <= MEMWB_rd;
-         IDEX_ALUControl <= ;
-         IDEX_ALUSrc <= ;
-         IDEX_BranchEQ <= ;
-         IDEX_BranchNEQ <= ;
-         IDEX_MemRead <= ;
-         IDEX_MemWrite <= ;
-         IDEX_MemToReg <= ;                  
-         IDEX_RegWrite <= ;
+         IDEX_rd <= rd;
+         IDEX_ALUControl <= ALUControl;
+         IDEX_ALUSrc <= ALUSrc;
+         IDEX_BranchEQ <= BranchEQ;
+         IDEX_BranchNEQ <= BranchNEQ;
+         IDEX_MemRead <= MemRead;
+         IDEX_MemWrite <= MemWrite;
+         IDEX_MemToReg <= MemToReg;                  
+         IDEX_RegWrite <= RegWrite;
      end
   end
 
@@ -319,15 +319,15 @@ Control_Bypass_EX control_bypass (
     else 
       begin
        EXMEM_ALUOut <= ALUOut;    
-       EXMEM_rd <= ;
-       EXMEM_MemWriteData <= ;
-       EXMEM_Zero <= ;
-       EXMEM_BranchEQ <= ;
-       EXMEM_BranchNEQ <= ;
-       EXMEM_MemRead <= ;
-       EXMEM_MemWrite <= ;
-       EXMEM_MemToReg <= ;                  
-       EXMEM_RegWrite <= ;
+       EXMEM_rd <= IDEX_rd;
+       EXMEM_MemWriteData <= bypassOutB;
+       EXMEM_Zero <= Zero;
+       EXMEM_BranchEQ <= IDEX_BranchEQ;
+       EXMEM_BranchNEQ <= IDEX_BranchNEQ;
+       EXMEM_MemRead <= IDEX_MemRead;
+       EXMEM_MemWrite <= IDEX_MemWrite;
+       EXMEM_MemToReg <= IDEX_MemToReg;                  
+       EXMEM_RegWrite <= IDEX_RegWrite;
       end
   end 
       
@@ -381,11 +381,11 @@ wire [31:0] MEMWB_wRegData;
     else 
       begin
       // Code goes here 
-      MEMWB_DMemOut <= ;    
-      MEMWB_ALUOut <= ;
-      MEMWB_rd <= ;
-      MEMWB_MemToReg <= ;                  
-      MEMWB_RegWrite <= ;
+      MEMWB_DMemOut <= DMemOut;    
+      MEMWB_ALUOut <= EXMEM_ALUOut;
+      MEMWB_rd <= EXMEM_rd;
+      MEMWB_MemToReg <= EXMEM_MemToReg;                  
+      MEMWB_RegWrite <= EXMEM_RegWrite;
       end
   end
 
