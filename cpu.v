@@ -40,6 +40,9 @@ reg [31:0]  IFID_instr;
     else if(write_pc == 1'b1) begin 
       PC <= PC + 4;
     end
+    else begin
+      PC <= PC;
+    end
   end
 
   // Instruction Memory
